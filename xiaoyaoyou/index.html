@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《逍遙遊（節錄）》DSE 互動學習與教師分數後台</title>
+  <meta name="description" content="香港中學文憑試（DSE）指定文言經典《逍遙遊（節錄）》（莊子）互動學習遊戲網站，專注單字字詞解釋、內容大意、寫作手法與結構佈局，配備教師學生分數檢查後台與多格式 Excel 匯出。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-seal">逍遙</span>
+        <div>
+          <h1 class="brand-title">《逍遙遊（節錄）》DSE 互動研習與測評系統</h1>
+          <p class="brand-sub">莊子《逍遙遊（節錄）》· 三難度 60 題 · 教師分數追蹤後台</p>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="主導覽">
+        <button type="button" class="nav-btn active" data-nav="game">挑戰遊戲</button>
+        <button type="button" class="nav-btn" data-nav="study">課文研習室</button>
+        <button type="button" class="nav-btn" data-nav="teacher">教師後台</button>
+        <span id="api-status-pill" class="status-pill status-local">本機瀏覽器儲存模式</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="view-game">
+      <div id="game-screen-setup">
+        <div class="prose-bar-wrap hidden" data-prose-wrap>
+          <div class="section-eyebrow">考核篇章</div>
+          <div class="prose-switcher" data-prose-switch></div>
+        </div>
+
+        <section class="hero-card">
+          <div class="hero-body">
+            <div id="hero-tag" class="hero-tag">DSE 指定經典．無用之用哲思</div>
+            <h2 id="hero-title" class="hero-title">《逍遙遊（節錄）》（莊子）：無用之用，是為大用</h2>
+            <p id="hero-desc" class="hero-desc">聚焦大瓠之種、不龜手之藥與大樗樹寓言，深入掌握單字釋義、內容哲理、寓言對比與層遞佈局。</p>
+            <div class="category-chips">
+              <span class="chip">字詞解釋（只問單字）</span>
+              <span class="chip">內容大意</span>
+              <span class="chip">寫作手法</span>
+              <span class="chip">結構佈局</span>
+            </div>
+          </div>
+          <blockquote class="hero-quote-box">
+            <p id="hero-quote">「今子有大樹，患其無用，何不樹之於無何有之鄉，廣莫之野，彷徨乎無為其側，逍遙乎寢臥其下。」</p>
+            <footer id="hero-quote-author">—— 莊子《逍遙遊（節錄）》</footer>
+          </blockquote>
+        </section>
+
+        <form id="start-game-form" class="setup-grid">
+          <div class="panel">
+            <h3 class="panel-title">步驟一：填寫學生資料（完成後老師可於後台查看你的分數）</h3>
+            <div class="form-grid-3">
+              <label class="field">
+                <span>年份</span>
+                <input id="stu-year" type="text" inputmode="numeric" placeholder="例如：2026" maxlength="6" required />
+              </label>
+              <label class="field">
+                <span>班別</span>
+                <input id="stu-class" type="text" placeholder="例如：5A" maxlength="10" required />
+              </label>
+              <label class="field">
+                <span>學號</span>
+                <input id="stu-no" type="text" placeholder="例如：12" maxlength="6" required />
+              </label>
+            </div>
+            <p class="helper-note">完成後系統會自動紀錄你的分數、正確率、四大範疇表現與逐題作答明細。</p>
+          </div>
+
+          <div class="panel">
+            <h3 id="diff-section-title" class="panel-title">步驟二：選擇《逍遙遊（節錄）》挑戰難度</h3>
+            <div class="diff-grid">
+              <div class="diff-card selected" data-diff="easy" tabindex="0" role="button">
+                <div class="diff-top"><span class="diff-badge badge-easy">初級</span><span class="diff-count" data-diff-count>20 題</span></div>
+                <h4>初級：基礎鞏固</h4>
+                <p>不設時限、無限次使用「錦囊提示」、即時詳解，打穩單字與文意根基。</p>
+              </div>
+              <div class="diff-card" data-diff="medium" tabindex="0" role="button">
+                <div class="diff-top"><span class="diff-badge badge-medium">中級</span><span class="diff-count" data-diff-count>20 題</span></div>
+                <h4>中級：進階研析</h4>
+                <p>每題限時 30 秒、最多 2 次錦囊、連對觸發連擊加成（+20% / +40%）。</p>
+              </div>
+              <div class="diff-card" data-diff="hard" tabindex="0" role="button">
+                <div class="diff-top"><span class="diff-badge badge-hard">高級</span><span class="diff-count" data-diff-count>20 題</span></div>
+                <h4>高級：綜合鑑賞</h4>
+                <p>每題限時 20 秒、限 1 次錦囊、文心能量制（5 顆心，3 連擊回復 1 顆）。</p>
+              </div>
+            </div>
+            <div class="start-actions">
+              <button type="submit" id="btn-start-quiz" class="btn-primary btn-lg">開始《逍遙遊（節錄）》挑戰</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div id="game-screen-play" class="hidden">
+        <div class="quiz-hud panel">
+          <div class="hud-row">
+            <div>
+              <div id="hud-prose-diff" class="hud-title"></div>
+              <div id="hud-student" class="hud-sub"></div>
+            </div>
+            <div class="hud-metrics">
+              <div class="metric-box"><span>進度</span><strong id="hud-progress">1 / 20</strong></div>
+              <div class="metric-box"><span>得分</span><strong id="hud-score">0</strong></div>
+              <div class="metric-box"><span>連擊</span><strong id="hud-streak">0 連擊</strong></div>
+              <div id="hud-hearts-wrap" class="metric-box hidden"><span>文心能量</span><strong id="hud-hearts" class="hearts-text">♥♥♥♥♥</strong></div>
+              <div id="hud-timer-wrap" class="metric-box hidden"><span>剩餘時間</span><strong id="hud-timer">30s</strong></div>
+            </div>
+          </div>
+          <div class="progress-track"><div id="hud-progress-bar" class="progress-fill"></div></div>
+        </div>
+
+        <div class="quiz-card panel">
+          <div class="quiz-meta-row">
+            <span id="quiz-category-badge" class="badge">字詞解釋</span>
+            <div class="quiz-top-actions">
+              <button type="button" id="btn-hint" class="btn-secondary btn-sm">錦囊提示</button>
+              <button type="button" id="btn-quit-quiz" class="btn-ghost btn-sm">提前結算</button>
+            </div>
+          </div>
+          <div id="quiz-hint-box" class="hint-box hidden"></div>
+          <h3 id="quiz-question-text" class="quiz-question"></h3>
+          <div id="quiz-options" class="options-grid"></div>
+          <div id="quiz-feedback" class="feedback-box hidden"></div>
+          <div class="quiz-footer">
+            <button type="button" id="btn-next-q" class="btn-primary hidden">下一題 →</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="game-screen-result" class="hidden">
+        <div class="panel result-hero">
+          <h2 id="res-title"></h2>
+          <p id="res-subtitle" class="muted-text"></p>
+          <p id="res-sync-status" class="sync-notice"></p>
+          <div class="kpi-grid kpi-grid-4">
+            <div class="kpi-card"><span>最終得分</span><strong id="res-score">0</strong></div>
+            <div class="kpi-card"><span>正確率</span><strong id="res-accuracy">0%</strong></div>
+            <div class="kpi-card"><span>答對題數</span><strong id="res-correct">0 / 20</strong></div>
+            <div class="kpi-card"><span>總耗時</span><strong id="res-time">0 秒</strong></div>
+          </div>
+          <div class="result-actions">
+            <button type="button" id="btn-play-again" class="btn-primary">再挑戰其他難度</button>
+            <button type="button" id="btn-go-study-after" class="btn-secondary">前往課文研習室溫習</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-title">四大範疇表現</h3>
+          <div id="res-categories" class="bars-stack"></div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-title">逐題核對明細</h3>
+          <div id="res-answers-list" class="review-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-study" class="hidden">
+      <div class="prose-bar-wrap hidden" data-prose-wrap>
+        <div class="prose-switcher" data-prose-switch></div>
+      </div>
+      <div class="panel">
+        <div class="study-header">
+          <h2 id="study-heading">《逍遙遊（節錄）》（莊子） 互動研習室</h2>
+          <div class="tab-strip">
+            <button type="button" class="tab-btn active" data-study-tab="text">原文、語譯與單字</button>
+            <button type="button" class="tab-btn" data-study-tab="structure">結構佈局</button>
+            <button type="button" class="tab-btn" data-study-tab="techniques">寫作手法與修辭</button>
+            <button type="button" class="tab-btn" data-study-tab="dse">DSE 考點精華</button>
+          </div>
+        </div>
+        <div id="study-panel-text" class="study-text-layout">
+          <div id="study-paragraphs" class="para-column"></div>
+          <aside class="glossary-sidebar">
+            <div class="glossary-card">
+              <h4>單字即時釋義</h4>
+              <div id="glossary-focus" class="glossary-focus"></div>
+              <input id="glossary-search" type="search" class="search-input" placeholder="搜尋單字或釋義關鍵字…" />
+              <div id="glossary-list" class="glossary-list"></div>
+            </div>
+          </aside>
+        </div>
+        <div id="study-panel-structure" class="info-grid hidden"><div id="study-structure-list" class="info-stack"></div></div>
+        <div id="study-panel-techniques" class="info-grid hidden"><div id="study-techniques-list" class="info-stack"></div></div>
+        <div id="study-panel-dse" class="info-grid hidden"><div id="study-dse-list" class="info-stack"></div></div>
+      </div>
+    </section>
+
+    <section id="view-teacher" class="hidden">
+      <div id="teacher-lock-screen" class="lock-card panel">
+        <h2>《逍遙遊（節錄）》教師數據後台</h2>
+        <p class="muted-text">請輸入教師密碼以檢查每位完成同學的分數、作答明細及匯出多格式 Excel 報表。</p>
+        <form id="teacher-login-form" class="lock-form">
+          <input id="teacher-pin-input" type="password" inputmode="numeric" autocomplete="off" placeholder="請輸入教師密碼" required />
+          <button type="submit" class="btn-primary">解鎖後台</button>
+        </form>
+        <p id="teacher-login-error" class="error-text hidden"></p>
+      </div>
+
+      <div id="teacher-dashboard" class="hidden">
+        <div class="dashboard-top panel">
+          <div>
+            <h2>《逍遙遊（節錄）》教師數據管理後台</h2>
+            <p class="muted-text">檢查每位完成同學的分數、初／中／高級表現、四大範疇弱項診斷，並匯出多款 Excel 報表。</p>
+          </div>
+          <div class="dashboard-top-actions">
+            <button type="button" id="btn-refresh-records" class="btn-secondary btn-sm">重新整理數據</button>
+            <button type="button" id="btn-teacher-lock" class="btn-ghost btn-sm">鎖定後台</button>
+          </div>
+        </div>
+
+        <div id="empty-records-banner" class="empty-banner hidden">
+          <span>目前尚未收到學生作答紀錄。學生提交後會自動即時顯示於此，你亦可先載入示範數據測試每位同學分數檢查與 Excel 匯出。</span>
+          <button type="button" id="btn-load-demo-top" class="btn-primary btn-sm">載入 8 筆《逍遙遊（節錄）》示範數據</button>
+        </div>
+
+        <div class="kpi-grid kpi-grid-5">
+          <div class="kpi-card"><span>完成／參與人數</span><strong id="kpi-total-students">0</strong></div>
+          <div class="kpi-card"><span>總作答次數</span><strong id="kpi-total-attempts">0</strong></div>
+          <div class="kpi-card"><span>全班平均得分</span><strong id="kpi-avg-score">0</strong></div>
+          <div class="kpi-card"><span>全班平均正確率</span><strong id="kpi-avg-acc">0%</strong></div>
+          <div class="kpi-card"><span>完整作答率</span><strong id="kpi-completion-rate">0%</strong></div>
+        </div>
+
+        <div class="filter-bar panel">
+          <select id="filter-year" aria-label="篩選年份"><option value="all">全部年份</option></select>
+          <select id="filter-difficulty" aria-label="篩選難度">
+            <option value="all">全部難度</option>
+            <option value="easy">初級：基礎鞏固</option>
+            <option value="medium">中級：進階研析</option>
+            <option value="hard">高級：綜合鑑賞</option>
+          </select>
+          <select id="filter-class" aria-label="篩選班別"><option value="all">全部班別</option></select>
+          <select id="filter-status" aria-label="篩選完成狀態">
+            <option value="all">全部狀態</option>
+            <option value="completed">只看已完成</option>
+            <option value="incomplete">只看提前結算</option>
+          </select>
+          <input id="filter-keyword" type="search" placeholder="搜尋年份、班別或學號…" />
+        </div>
+
+        <div class="tab-strip teacher-tabs">
+          <button type="button" class="tab-btn active" data-teacher-tab="students">每位同學分數總覽</button>
+          <button type="button" class="tab-btn" data-teacher-tab="records">全部作答明細（勾選匯出）</button>
+          <button type="button" class="tab-btn" data-teacher-tab="analytics">四大範疇診斷與錯題</button>
+          <button type="button" class="tab-btn" data-teacher-tab="export">擴充 Excel 匯出中心</button>
+          <button type="button" class="tab-btn" data-teacher-tab="settings">API 與系統設定</button>
+        </div>
+
+        <div id="teacher-panel-students" class="panel">
+          <div class="panel-head-row">
+            <h3>每位完成同學分數總覽（按年份、班別與學號排序）</h3>
+            <span class="muted-text">一目了然檢查每位同學《逍遙遊（節錄）》初、中、高級最高分與完成次數</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>年份</th><th>班別</th><th>學號</th><th>完成／總次數</th><th>最高分</th><th>平均正確率</th><th>初級最佳</th><th>中級最佳</th><th>高級最佳</th><th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="student-summary-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="teacher-panel-records" class="panel hidden">
+          <div class="bulk-toolbar">
+            <div class="bulk-left">
+              <span id="selected-count-badge" class="badge">已勾選 0 筆</span>
+              <button type="button" id="btn-select-visible" class="btn-secondary btn-sm">全選目前篩選</button>
+              <button type="button" id="btn-select-completed" class="btn-secondary btn-sm">只勾選已完成同學</button>
+              <button type="button" id="btn-clear-selection" class="btn-ghost btn-sm">取消全選</button>
+            </div>
+            <span class="muted-text">勾選後請切換至「擴充 Excel 匯出中心」匯出已勾選學生的《逍遙遊（節錄）》成績</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:36px;">選取</th><th>年份</th><th>班別</th><th>學號</th><th>篇章</th><th>難度</th><th>完成狀態</th><th>得分</th><th>答對／正確率</th><th>提交時間</th><th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="records-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="teacher-panel-analytics" class="analytics-grid hidden">
+          <div class="panel">
+            <h3 class="panel-title">四大範疇錯誤率診斷</h3>
+            <div id="analytics-categories" class="bars-stack"></div>
+          </div>
+          <div class="panel">
+            <h3 class="panel-title">各難度表現統計</h3>
+            <div id="analytics-prose-diff" class="stat-lines"></div>
+          </div>
+          <div class="panel analytics-full">
+            <h3 class="panel-title">全班高頻錯題 Top 5</h3>
+            <div id="analytics-top-wrong" class="wrong-list"></div>
+          </div>
+        </div>
+
+        <div id="teacher-panel-export" class="panel hidden">
+          <h3 class="panel-title">擴充 Excel 匯出中心（《逍遙遊（節錄）》專用·支援指定已勾選學生）</h3>
+          <div class="export-controls">
+            <label class="field">
+              <span>步驟 1：匯出篇章</span>
+              <select id="export-prose-select"><option value="xiaoyaoyou">只匯出《逍遙遊（節錄）》成績</option></select>
+            </label>
+            <label class="field">
+              <span>步驟 2：指定學生紀錄範圍</span>
+              <select id="export-scope-select">
+                <option value="completed">全部已完成（非中途結束）的同學紀錄</option>
+                <option value="selected">僅匯出已勾選的學生紀錄（於「全部作答明細」勾選）</option>
+                <option value="filtered">目前上方篩選條件的所有紀錄</option>
+              </select>
+            </label>
+          </div>
+          <div id="export-preview-summary" class="export-preview"></div>
+          <div class="export-cards-grid">
+            <div class="export-card export-card-featured">
+              <h4>1. 多工作表 Excel 完整活頁簿 (.xls)</h4>
+              <p>內含 4 個工作表：成績總覽、學生最高分彙總、四大範疇能力分析、逐題作答明細，Excel 直接開分頁。</p>
+              <button type="button" id="btn-export-xlsx" class="btn-primary">匯出多工作表 Excel</button>
+            </div>
+            <div class="export-card">
+              <h4>2. 簡明分數登記表 (.csv)</h4>
+              <p>精簡年份、班別、學號、難度、完成狀態、得分與正確率（UTF-8 BOM），方便貼入電子成績冊。</p>
+              <button type="button" id="btn-export-gradebook" class="btn-secondary">匯出簡明分數表</button>
+            </div>
+            <div class="export-card">
+              <h4>3. 每位學生最高分彙總表 (.csv)</h4>
+              <p>每位同學只佔一列，列出完成次數、最高分、平均正確率與初／中／高級最佳分，最適合計平時分。</p>
+              <button type="button" id="btn-export-student-best" class="btn-secondary">匯出學生最高分表</button>
+            </div>
+            <div class="export-card">
+              <h4>4. 四大範疇弱項診斷表 (.csv)</h4>
+              <p>詳列每位同學在「字詞解釋、內容大意、寫作手法、結構佈局」四項得分率與答對題數。</p>
+              <button type="button" id="btn-export-category" class="btn-secondary">匯出範疇診斷表</button>
+            </div>
+            <div class="export-card">
+              <h4>5. 逐題作答明細報告 (.csv)</h4>
+              <p>展開每一題的學生選項、正確答案、對錯、耗時與是否用錦囊，方便課堂逐題檢討。</p>
+              <button type="button" id="btn-export-questions" class="btn-secondary">匯出逐題明細表</button>
+            </div>
+            <div class="export-card">
+              <h4>6. JSON 完整備份與跨電腦合併</h4>
+              <p>匯出完整 JSON 備份，或匯入其他裝置備份檔自動去重合併。</p>
+              <div class="inline-actions">
+                <button type="button" id="btn-export-json" class="btn-secondary">匯出 JSON</button>
+                <label class="btn-ghost file-btn">匯入合併 JSON<input id="import-json-input" type="file" accept=".json,application/json" hidden /></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="teacher-panel-settings" class="panel hidden">
+          <h3 class="panel-title">API 連線與後台設定</h3>
+          <form id="teacher-settings-form" class="settings-form">
+            <label class="field">
+              <span>Google 試算表 Apps Script 網址 / 遠端 API 網址（結尾為 /exec）</span>
+              <input id="setting-api-url" type="url" placeholder="https://script.google.com/macros/s/xxxxx/exec" />
+            </label>
+            <label class="field">
+              <span>額外 Webhook POST URL（選用）</span>
+              <input id="setting-webhook-url" type="url" placeholder="留空即可（一般只需填寫上面一欄）" />
+            </label>
+            <label class="field">
+              <span>變更教師後台密碼（留空則維持現有密碼）</span>
+              <input id="setting-new-pin" type="password" inputmode="numeric" autocomplete="new-password" placeholder="輸入新密碼（至少 4 位）" />
+            </label>
+            <div class="inline-actions">
+              <button type="submit" class="btn-primary">儲存設定並同步</button>
+              <button type="button" id="btn-test-api" class="btn-secondary">測試 API 連線</button>
+            </div>
+          </form>
+          <hr class="divider" />
+          <div class="danger-zone">
+            <div>
+              <h4>測試與維護工具</h4>
+              <p class="muted-text">可載入 8 筆《逍遙遊（節錄）》示範數據測試報表，或清除全部紀錄重新收集成績。</p>
+            </div>
+            <div class="inline-actions">
+              <button type="button" id="btn-load-demo-settings" class="btn-secondary">載入示範數據</button>
+              <button type="button" id="btn-clear-all-records" class="btn-danger">清除全部紀錄</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div><h3 id="modal-title"></h3><p id="modal-meta" class="muted-text"></p></div>
+        <button type="button" id="modal-close-btn" class="btn-ghost btn-sm">關閉 ✕</button>
+      </div>
+      <div id="modal-cat-summary" class="modal-cats"></div>
+      <div id="modal-answers" class="review-list modal-scroll"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="studyData.js"></script>
+  <script src="questions.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

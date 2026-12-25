@@ -1,0 +1,11 @@
+name = "dse-lnk-twelve-api"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Create the KV namespace once with:
+#   npx wrangler kv namespace create RECORDS_KV
+# Then replace the placeholder ID below and run:
+#   npx wrangler deploy
+[[kv_namespaces]]
+binding = "RECORDS_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
